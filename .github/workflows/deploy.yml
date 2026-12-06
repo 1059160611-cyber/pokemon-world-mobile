@@ -24,10 +24,10 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Download iOS PWA package
+      - name: Download latest iOS PWA package
         run: |
           mkdir -p _site
-          curl -L --fail --retry 5 --retry-delay 5 -o /tmp/build.zip "https://github.com/1059160611-cyber/pokemon-world-mobile/releases/download/v1.0.0/pokemon-world-ios-pwa.zip"
+          curl -L --fail --retry 5 --retry-delay 5 -o /tmp/build.zip "https://github.com/1059160611-cyber/pokemon-world-mobile/releases/latest/download/pokemon-world-ios-pwa.zip"
           unzip -q /tmp/build.zip -d _site
           ls -lh _site
 
