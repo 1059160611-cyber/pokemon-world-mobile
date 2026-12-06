@@ -1,0 +1,45 @@
+name: Deploy Pokemon World
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable and configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Download iOS PWA package
+        env:
+          BASE: https://a76a78ae9e94c0.app.lhr.life
+        run: |
+          mkdir -p _site
+          curl -L --fail --retry 5 --retry-delay 5 -o /tmp/build.zip "$BASE/dist/pokemon-world-ios-pwa.zip"
+          unzip -q /tmp/build.zip -d _site
+          ls -lh _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
